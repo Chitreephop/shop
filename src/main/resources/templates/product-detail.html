@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('รายละเอียดสินค้า')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container">
+    <div class="card" th:object="${product}">
+        <div class="card-body">
+            <h2 class="card-title" th:text="*{name}">ชื่อสินค้า</h2>
+            <div th:switch="*{stockStatus}" class="mb-3">
+                <span th:case="'OUT'" class="badge bg-secondary">สินค้าหมด</span>
+                <span th:case="'LOW'" class="badge bg-danger">ใกล้หมด</span>
+                <span th:case="*" class="badge bg-success">พร้อมขาย</span>
+            </div>
+            <table class="table w-auto">
+                <tr><th>รหัสสินค้า</th><td th:text="*{id}">1</td></tr>
+                <tr><th>ราคา</th>
+                    <td th:text="*{#numbers.formatDecimal(price, 1, 'COMMA', 2, 'POINT')} + ' บาท'">0</td></tr>
+                <tr><th>คงเหลือ</th><td th:text="*{stock} + ' ชิ้น'">0</td></tr>
+                <tr><th>มูลค่าคงคลัง</th>
+                    <td th:text="*{#numbers.formatDecimal(totalValue, 1, 'COMMA', 2, 'POINT')} + ' บาท'">0</td></tr>
+            </table>
+            <a class="btn btn-outline-primary" th:href="@{/products}">กลับไปหน้ารายการ</a>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

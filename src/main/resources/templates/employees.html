@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${title}">รายชื่อพนักงาน</title>
+</head>
+<body>
+<h1 th:text="${title}">รายชื่อพนักงานทั้งหมด</h1>
+<table border="1">
+    <tr>
+        <th>รหัส</th>
+        <th>ชื่อพนักงาน</th>
+        <th>ตำแหน่ง</th>
+        <th>เงินเดือน</th>
+    </tr>
+    <tr th:each="e : ${employees}">
+        <td th:text="${e.id}">1</td>
+        <td th:text="${e.name}">ชื่อ</td>
+        <td th:text="${e.position}">ตำแหน่ง</td>
+        <td th:text="${e.salary}">0</td>
+    </tr>
+</table>
+<br>
+<a href="/"><button type="button">กลับหน้าแรก</button></a>
+</body>
+</html>

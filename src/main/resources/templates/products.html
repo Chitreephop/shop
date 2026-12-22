@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('รายการสินค้า')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container">
+    <h1 class="mb-3" th:text="${title}">รายการสินค้า</h1>
+
+    <form class="row g-2 mb-3" th:action="@{/products/search}" method="get">
+        <div class="col-md-5">
+            <input class="form-control" name="keyword" placeholder="ชื่อสินค้า"
+                   th:value="${keyword}">
+        </div>
+        <div class="col-md-3">
+            <input class="form-control" name="maxPrice" type="number"
+                   placeholder="ราคาไม่เกิน" th:value="${maxPrice}">
+        </div>
+        <div class="col-md-2"><button class="btn btn-primary w-100">ค้นหา</button></div>
+    </form>
+
+    <div class="alert alert-warning" th:if="${#lists.isEmpty(products)}">
+        ไม่พบสินค้าที่ค้นหา
+    </div>
+
+    <table class="table table-hover bg-white" th:unless="${#lists.isEmpty(products)}">
+        <thead class="table-dark">
+        <tr><th>ลำดับ</th><th>ชื่อสินค้า</th><th class="text-end">ราคา (บาท)</th>
+            <th class="text-end">คงเหลือ</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="p, stat : ${products}"
+            th:classappend="${p.stock < 15} ? 'table-warning'">
+            <td th:text="${stat.count}">1</td>
+            <td>
+                <a th:href="@{/products/{id}(id=${p.id})}" th:text="${p.name}">ชื่อ</a>
+                <span class="badge bg-danger" th:if="${p.stock < 15}">ใกล้หมด</span>
+            </td>
+            <td class="price"
+                th:text="${#numbers.formatDecimal(p.price, 1, 'COMMA', 2, 'POINT')}">0.00</td>
+            <td class="text-end" th:text="${p.stock}">0</td>
+        </tr>
+        </tbody>
+    </table>
+    <p class="text-muted">ทั้งหมด <span th:text="${#lists.size(products)}">0</span> รายการ</p>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('ไม่พบสินค้า')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container">
+    <div class="alert alert-danger" role="alert">
+        <h4 class="alert-heading">ไม่พบข้อมูลสินค้า</h4>
+        <p>ไม่พบสินค้ารหัส <strong th:text="${id}">0</strong> ในระบบ</p>
+        <hr>
+        <a class="btn btn-outline-danger" th:href="@{/products}">กลับไปหน้ารายการสินค้า</a>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
